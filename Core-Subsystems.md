@@ -46,6 +46,19 @@ Change back to multi-user.target and verify that apache is gone with `systemctl 
 
 # Service Management
 
+There are six important commands when you're trying to manage services. They all start with the systemctl binary, a command, and then a service. You do not always have to include .service at the end but it is good practice.
+
+`systemctl start nginx.service`
+
+`systemctl stop nginx.service`
+
+`systemctl restart nginx.service`
+
+`systemctl reload nginx.service`
+
+`systemctl enable nginx.service`
+
+`systemctl disable nginx.service`
 
 
 
