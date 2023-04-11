@@ -6,6 +6,8 @@
 
 modules allow you to install different versions of software besides what is installed by default when running the `yum install <service>` command
 
+Using yum module allows much greater flexibility in determining what software can be installed on your servers. It allows you to leave security and bug fix patches up to the CentOS team instead of having to manually compile or build your own RPMs, even for packages that may be out of date. In this lab, we'll work on understanding how modules can be used.
+
 You are limited to what packages are currently compatible with this new concept. Postgres, for example, may only have versions 9.6, 10, and 12 available.
 
 Note: You cannot have two different versions of the same software installed on the same server
