@@ -62,6 +62,8 @@ Quick note: When you install a new service, Linux is going to place the service 
 
 `systemctl disable nginx.service`
 
+The reload command is helpful if you want to pull new changes of a configuration file into a service that is already running and don't want to interrupt it. Sometimes reload is not an option for services. If that's the case, then you'll have to use restart. 
+
 
 # Writing Your Own Service File
 
