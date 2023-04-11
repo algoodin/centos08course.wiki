@@ -78,7 +78,7 @@ While nftables replaced iptables as the firewalld backend, the normal user-facin
 `firewall-cmd --add-port=<your port>/tcp`
 
 For more commands, use Google
-
+https://www.thegeekdiary.com/5-useful-examples-of-firewall-cmd-command/
 
 # Writing Your Own Service File
 
