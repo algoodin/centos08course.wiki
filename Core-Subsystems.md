@@ -82,4 +82,25 @@ https://www.thegeekdiary.com/5-useful-examples-of-firewall-cmd-command/
 
 # Writing Your Own Service File
 
+This is the anatomy of a service file
 
+    [Unit]
+    Description=service_description
+    After=network.target
+    
+    [Service]
+    ExecStart=path_to_executable
+    Type=forking
+    PIDFile=path_to_pidfile
+    
+    [Install]
+    WantedBy=default.target
+
+## Type Options
+
+**simple** - The default value. The process started with ExecStart is the main process of the service. 
+**forking** - The process started with ExecStart spawn a child process that becomes the main process of the service. The parent process exits when the startup is complete.
+**oneshot**
+**dbus**
+**notify**
+**idle**
