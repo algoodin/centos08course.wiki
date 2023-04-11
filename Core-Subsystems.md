@@ -46,7 +46,9 @@ Change back to multi-user.target and verify that apache is gone with `systemctl 
 
 # Service Management
 
-There are six important commands when you're trying to manage services. They all start with the systemctl binary, a command, and then a service. You do not always have to include .service at the end but it is good practice.
+There are six important commands when you're trying to manage services. They all start with the systemctl binary, a command, and then a service. You do not always have to include .service at the end but it is good practice because there are other unit files like .socket, .mount, .path, and .target located in /usr/lib/systemd/system/.
+
+Quick note: When you install a new service, Linux is going to place the service file in /usr/lib/systemd/system/. You can find out where it went exactly by using `updatedb` (which indexes all the files in your file system) and then `locate nginx.service` (tells you anywhere in the file system that that file name lives). 
 
 `systemctl start nginx.service`
 
@@ -60,5 +62,7 @@ There are six important commands when you're trying to manage services. They all
 
 `systemctl disable nginx.service`
 
+
+# Writing Your Own Service File
 
 
