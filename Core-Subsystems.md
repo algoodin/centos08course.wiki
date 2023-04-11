@@ -65,6 +65,10 @@ Quick note: When you install a new service, Linux is going to place the service 
 The reload command is helpful if you want to pull new changes of a configuration file into a service that is already running and don't want to interrupt it. Sometimes reload is not an option for services. If that's the case, then you'll have to use restart. 
 
 
+# Networking
+
+nmcli is the go-to CLI tool for managing a network in CentOS 8. Previous versions had you edit /etc/sysconfig/network-scripts. You can still do this in 8 but you must also do `nmcli connection reload` to pick up the change without rebooting. There is a GUI version of this tool called Network Manager. 
+
 # Writing Your Own Service File
 
 
