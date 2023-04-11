@@ -1,0 +1,51 @@
+# systemd Targets
+
+CentOS 6 and earlier used 'runlevels' to define what a server looked like after it finished booting. CentOS 7 and later versions improved upon this by adding systemd to manage 'targets'. A target is made up of multiple services and other unit files. 
+
+## Display and set default targets
+
+Display the current target with `systemctl get-default`
+
+Change the target with `systemctl set-default multi-user.target`
+
+Make sure you're in that target with `systemctl isolate multi-user.target`
+
+
+Target configurations live in `usr/lib/systemd/system`
+
+## Create a custom target
+To make your own target, go to `/etc/systemd/system` and create custom.target
+
+Or copy existing target
+
+`cp /usr/lib/systemd/system/multi-user.target ./custom.target`
+
+Open the custom target in vim
+
+    [Unit]
+    Description=Custom Target
+    Documentation=man:systemd.special(7)
+    Requires=basic.target
+    Wants=httpd.service
+    Conflicts=rescue.service rescue.target
+    After=basic.target rescue.service rescue.target
+    AllowIsolate=yes
+
+`systemctl isolate custom.target`
+
+Check that httpd is installed since the custom.target wants it `rpm -q httpd`
+
+If not, then run `yum install httpd -y` and `systemctl status httpd`
+
+Run `systemctl isolate custom.target` and `systemctl status httpd` again
+
+Make sure that apache is now running
+
+Change back to multi-user.target and verify that apache is gone with `systemctl isolate multi-user.target` and `systemctl status httpd`
+
+
+# Service Management
+
+
+
+
