@@ -69,6 +69,17 @@ The reload command is helpful if you want to pull new changes of a configuration
 
 nmcli is the go-to CLI tool for managing a network in CentOS 8. Previous versions had you edit /etc/sysconfig/network-scripts. You can still do this in 8 but you must also do `nmcli connection reload` to pick up the change without rebooting. There is a GUI version of this tool called Network Manager. 
 
+
+# firewalld
+
+While nftables replaced iptables as the firewalld backend, the normal user-facing part of firewalld is the same as previous versions of CentOS. Commands that were covered in the course were:4
+
+`firewall-cmd --zone=public --add-service=http`
+`firewall-cmd --add-port=<your port>/tcp`
+
+For more commands, use Google
+
+
 # Writing Your Own Service File
 
 
